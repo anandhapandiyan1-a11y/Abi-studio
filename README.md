@@ -1,28 +1,8 @@
-# PVC Card Print & Layout Tool
+# Passport & Photo Crop Studio
 
-A local FastAPI + React/Vite MVP for placing front and back CR80 cards on a 300 DPI A4 sheet.
+Browser-only React/Vite passport photo and A4 sheet crop studio.
 
-## Measurements
-
-- CR80: `85.6 × 54.0 mm` → `1011 × 638 px` at 300 DPI
-- A4: `210 × 297 mm` → `2480 × 3508 px` at 300 DPI
-
-## Backend setup (Windows)
-
-```powershell
-cd backend
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-API docs: http://localhost:8000/docs
-
-## Frontend setup
-
-Open a second terminal:
+## Run
 
 ```powershell
 cd frontend
@@ -30,14 +10,15 @@ npm install
 npm run dev
 ```
 
-Open: http://localhost:5173
+Open `http://127.0.0.1:5173`.
 
 ## Features
 
-- PNG/JPG upload and PDF page rendering
-- Front/back card selection and rotation
-- Brightness, contrast, sharpness, and alignment guides
-- 300 DPI PNG or A4 PDF export
-- `/health` and `/api/generate-sheet` backend endpoints
+- Single passport photo editing
+- 8-photo `4 × 2` A4 sheet
+- 6-photo `3 × 2` A4 sheet
+- Group/Bulk and Individual slot assignment
+- Pan, zoom, brightness, and contrast controls
+- JPG/PNG download and direct print
 
-Backend API crop options are accepted as JSON form fields: `{"x":0,"y":0,"width":1000,"height":600}` via `front_crop` and `back_crop`.
+No Python backend is required.
